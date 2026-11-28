@@ -12,6 +12,7 @@
     "axios": "^1.21.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-pdf": "^10.2.0",
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {

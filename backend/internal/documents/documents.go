@@ -24,6 +24,8 @@ func Routes(mux *http.ServeMux, db *pgxpool.Pool) {
 	mux.HandleFunc("POST /api/documents", auth.RequireSender(db, s.upload))
 	mux.HandleFunc("GET /api/documents", auth.RequireSender(db, s.list))
 	mux.HandleFunc("GET /api/documents/{id}/original", auth.RequireSender(db, s.original))
+	mux.HandleFunc("GET /api/documents/{id}/editor", auth.RequireSender(db, s.readEditor))
+	mux.HandleFunc("PUT /api/documents/{id}/editor", auth.RequireSender(db, s.saveEditor))
 }
 
 type document struct {

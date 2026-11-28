@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { requestError } from "../../lib/http";
@@ -92,6 +93,7 @@ export function DocumentLibrary({ owner }: { owner: string }) {
               </p>
             </div>
             <div className="flex gap-4 text-brand underline">
+              {doc.status === "draft" && <Link to={`/documents/${doc.id}/edit`}>Edit draft</Link>}
               <a
                 href={originalURL(doc.id)}
                 target="_blank"
