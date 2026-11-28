@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"log"
 	"mime"
 	"net/http"
@@ -23,7 +24,7 @@ func Routes(mux *http.ServeMux, db *pgxpool.Pool) {
 	s := service{db}
 	mux.HandleFunc("POST /api/documents", auth.RequireSender(db, s.upload))
 	mux.HandleFunc("GET /api/documents", auth.RequireSender(db, s.list))
-	mux.HandleFunc("GET /api/documents/{id}/original", auth.RequireSender(db, s.original))
+	mux.HandleFunc("GET /api/documents/{id}/{kind}", auth.RequireSender(db, s.file))
 	mux.HandleFunc("GET /api/documents/{id}/editor", auth.RequireSender(db, s.readEditor))
 	mux.HandleFunc("PUT /api/documents/{id}/editor", auth.RequireSender(db, s.saveEditor))
 }
@@ -68,9 +69,14 @@ func (s service) list(w http.ResponseWriter, r *http.Request, owner int64) {
 	json.NewEncoder(w).Encode(docs)
 }
 
-func (s service) original(w http.ResponseWriter, r *http.Request, owner int64) {
+func (s service) file(w http.ResponseWriter, r *http.Request, owner int64) {
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	kind := r.PathValue("kind")
+	if kind != "original" && kind != "completed" {
 		http.NotFound(w, r)
 		return
 	}
@@ -78,8 +84,8 @@ func (s service) original(w http.ResponseWriter, r *http.Request, owner int64) {
 	var data, expected []byte
 	var created time.Time
 	err = s.db.QueryRow(r.Context(), `SELECT f.original_filename,b.contents,f.sha256,f.created_at
- FROM documents d JOIN document_files f ON f.document_id=d.id AND f.kind='original'
- JOIN document_file_contents b ON b.file_id=f.id WHERE d.id=$1 AND d.owner_id=$2`, id, owner).Scan(&name, &data, &expected, &created)
+ FROM documents d JOIN document_files f ON f.document_id=d.id AND f.kind=$3
+ JOIN document_file_contents b ON b.file_id=f.id WHERE d.id=$1 AND d.owner_id=$2 AND ($3<>'completed' OR d.status='completed')`, id, owner, kind).Scan(&name, &data, &expected, &created)
 	if errors.Is(err, pgx.ErrNoRows) {
 		http.NotFound(w, r)
 		return
@@ -93,6 +99,7 @@ func (s service) original(w http.ResponseWriter, r *http.Request, owner int64) {
 		http.Error(w, "Document integrity check failed", 500)
 		return
 	}
+	w.Header().Set("ETag", fmt.Sprintf("\"%x\"", actual))
 	disposition := "inline"
 	if r.URL.Query().Get("download") == "1" {
 		disposition = "attachment"

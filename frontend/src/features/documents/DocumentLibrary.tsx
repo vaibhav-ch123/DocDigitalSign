@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { requestError } from "../../lib/http";
-import { listDocuments, originalURL, uploadDocument } from "./api";
+import { completedURL, listDocuments, originalURL, uploadDocument } from "./api";
 
 export function DocumentLibrary({ owner }: { owner: string }) {
   const [search, setSearch] = useState("");
@@ -93,15 +93,23 @@ export function DocumentLibrary({ owner }: { owner: string }) {
               </p>
             </div>
             <div className="flex gap-4 text-brand underline">
-              {doc.status === "draft" && <Link to={`/documents/${doc.id}/edit`}>Edit draft</Link>}
+              {doc.status === "draft" && (
+                <Link to={`/documents/${doc.id}/edit`}>Edit draft</Link>
+              )}
+              {doc.status !== "draft" && (
+                <Link to={`/documents/${doc.id}/progress`}>Track signing</Link>
+              )}
+              {doc.status === "completed" && (
+                <a href={completedURL(doc.id) + "?download=1"}>Download signed PDF</a>
+              )}
               <a
                 href={originalURL(doc.id)}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Preview
+                Preview original
               </a>
-              <a href={originalURL(doc.id) + "?download=1"}>Download</a>
+              <a href={originalURL(doc.id) + "?download=1"}>Download original</a>
             </div>
           </li>
         ))}

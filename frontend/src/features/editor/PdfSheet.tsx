@@ -8,7 +8,8 @@ pdfjs.GlobalWorkerOptions.workerSrc = worker;
 export type Selection = { recipient: number; field: number };
 
 type Props = {
-  id: number;
+  id?: number;
+  source?: string;
   page: number;
   recipients: Recipient[];
   selected: Selection | null;
@@ -18,6 +19,7 @@ type Props = {
 
 export function PdfSheet({
   id,
+  source,
   page,
   recipients,
   selected,
@@ -37,7 +39,7 @@ export function PdfSheet({
   return (
     <div ref={container} className="min-w-0 border border-outline bg-white">
       <Document
-        file={originalURL(id)}
+        file={source ?? originalURL(id!)}
         error="Unable to load this PDF. Reload the editor to try again."
       >
         {width > 0 && (
@@ -51,7 +53,11 @@ export function PdfSheet({
             />
             {rendered === page && (
               <div
-                className="absolute inset-0 cursor-crosshair"
+                className={
+                  source
+                    ? "absolute inset-0"
+                    : "absolute inset-0 cursor-crosshair"
+                }
                 onClick={(event) => {
                   const rect = event.currentTarget.getBoundingClientRect();
                   onPlace(

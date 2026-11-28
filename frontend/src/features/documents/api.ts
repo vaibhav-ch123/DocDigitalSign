@@ -21,3 +21,7 @@ export async function uploadDocument(form: FormData) {
 export function originalURL(id: number) {
   return "/api/documents/" + id + "/original";
 }
+
+export function completedURL(id: number) {
+  return "/api/documents/" + id + "/completed";
+}

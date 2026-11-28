@@ -2,6 +2,7 @@ package auth
 
 import (
 	"context"
+	"docdigitalsign/internal/mailer"
 	"errors"
 	"log"
 	"net/http"
@@ -64,7 +65,7 @@ func issueVerification(ctx context.Context, tx pgx.Tx, id int64, email string) e
 	}
 	link := os.Getenv("PUBLIC_URL") + "/verify#" + t
 	message := "From: DocDigitalSign <accounts@docdigitalsign.test>\r\nTo: " + email + "\r\nSubject: Verify your DocDigitalSign email\r\n\r\nOpen this link to verify your email within 24 hours:\r\n" + link + "\r\n"
-	return sendMail(email, message)
+	return mailer.Send(email, message)
 }
 
 func (s service) resendVerification(w http.ResponseWriter, r *http.Request) {

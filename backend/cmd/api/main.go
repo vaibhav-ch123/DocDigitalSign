@@ -3,7 +3,9 @@ package main
 import (
 	"context"
 	"docdigitalsign/internal/auth"
+	"docdigitalsign/internal/completion"
 	"docdigitalsign/internal/documents"
+	"docdigitalsign/internal/signing"
 	"log"
 	"net/http"
 	"os"
@@ -25,6 +27,8 @@ func main() {
 	mux := http.NewServeMux()
 	auth.Routes(mux, pool)
 	documents.Routes(mux, pool)
+	signing.Routes(mux, pool)
+	go completion.Run(context.Background(), pool)
 	mux.HandleFunc("GET /health/ready", func(w http.ResponseWriter, r *http.Request) {
 		ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
 		defer cancel()

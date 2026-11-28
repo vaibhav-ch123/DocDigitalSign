@@ -55,6 +55,7 @@ const bounded = (value: number, max: number) =>
 
 function Editor({ id, initial }: { id: number; initial: Draft }) {
   const [draft, setDraft] = useState(initial);
+  const [dirty, setDirty] = useState(false);
   const [active, setActive] = useState(0);
   const [page, setPage] = useState(1);
   const [type, setType] = useState<FieldType>("signature");
@@ -63,9 +64,13 @@ function Editor({ id, initial }: { id: number; initial: Draft }) {
     selected && draft.recipients[selected.recipient]?.fields[selected.field];
   const save = useMutation({
     mutationFn: () => saveDraft(id, draft),
-    onSuccess: ({ version }) => setDraft((d) => ({ ...d, version })),
+    onSuccess: ({ version }) => {
+      setDraft((d) => ({ ...d, version }));
+      setDirty(false);
+    },
   });
   function update(patch: Partial<Draft>) {
+    setDirty(true);
     save.reset();
     setDraft({ ...draft, ...patch });
   }
@@ -124,6 +129,11 @@ function Editor({ id, initial }: { id: number; initial: Draft }) {
       </Link>
       <div className="my-5 flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-bold">{draft.title}</h1>
+        {!dirty && !save.isPending && (
+          <Link className="account-link" to={`/documents/${id}/send`}>
+            Review and send
+          </Link>
+        )}
         <button className="account-button" disabled={save.isPending}>
           {save.isPending ? "Saving…" : "Save draft"}
         </button>

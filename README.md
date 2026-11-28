@@ -20,6 +20,7 @@ Open the [web app](http://localhost:3000) and use the [Mailpit inbox](http://loc
 | frontend/src/lib/http.ts | Configure Axios and format request errors |
 | backend/cmd/api | Connect PostgreSQL, register routes, and start HTTP |
 | backend/internal/auth | Handle registration, verification, sessions, tokens, and verification email delivery |
+| backend/cmd/renderpdf | Render completed PDFs in Go using Poppler, Cairo, and Pango through cgo |
 | backend/cmd/migrate | Run pending migrations |
 | backend/migrations | Versioned PostgreSQL schema changes |
 
@@ -30,3 +31,18 @@ To trace registration, start in CredentialsForm.tsx. Its mutation calls submitCr
 - From backend, run `go test ./...` and `go vet ./...`.
 - From frontend, run `npm ci` and `npm run build`.
 - After rebuilding Compose, check `curl -fsS http://localhost:8080/health/ready`.
+
+## Invitations and signing
+
+In the draft editor, save the recipients and fields, then choose **Review and send**. Each recipient must have at least one field. The sender can customize the subject and message. Open **Track signing** in the dashboard to see delivery, individual progress, and event history, resend an invitation, or void an active request.
+
+Open a recipient’s invitation in Mailpit and choose **Email me a code**. After verification, the recipient can review the original PDF and submit their assigned fields or decline. Recipients can sign in any order. The document becomes signed once all recipients submit. A decline, void, or document expiration closes the request.
+
+Invitation links last up to seven days, signing sessions up to thirty minutes, and email codes ten minutes. The document expiration takes precedence. Resending replaces the previous link and its sessions. The API retries failed invitation emails up to five delivery attempts. Signature images are stored privately in PostgreSQL, with a 1 MiB input limit per image.
+
+
+## Completed PDFs
+
+After the last recipient signs, the API worker paints the original pages and submitted answers into a separate PDF. On **Track signing**, **Download signed PDF** appears once the file is ready. The dashboard also offers the signed download and access to the original.
+
+The worker verifies the original SHA-256, checks the generated PDF with qpdf, and saves the file, its digest, the completion timestamp, and the history event in one transaction. Interrupted jobs resume after restart. Failed jobs retry after one minute, including for documents signed before the worker was installed. The owner’s preview and download endpoints verify the stored digest before serving the completed file.

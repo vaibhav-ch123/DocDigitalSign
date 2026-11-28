@@ -1,4 +1,4 @@
-package auth
+package mailer
 
 import (
 	"fmt"
@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-func sendMail(to, message string) error {
+func Send(to, message string) error {
 	addr := os.Getenv("SMTP_ADDR")
 	host, _, err := net.SplitHostPort(addr)
 	if err != nil {
