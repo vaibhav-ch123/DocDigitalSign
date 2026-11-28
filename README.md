@@ -1,6 +1,6 @@
 # DocDigitalSign
 
-A React and Go application for document signing. The current implementation supports sender registration, email verification, login, and a protected account dashboard.
+A React and Go application for document signing. Verified senders can upload, search, preview, and download private PDF drafts from their dashboard. Original PDFs (up to 10 MiB) and their metadata are stored together in PostgreSQL. The API container uses qpdf to validate incoming files and checks the SHA-256 digest before serving an original.
 
 ## Run locally
 

@@ -6,7 +6,8 @@ COPY cmd ./cmd
 COPY internal ./internal
 RUN CGO_ENABLED=0 go build -o /out/api ./cmd/api && CGO_ENABLED=0 go build -o /out/migrate ./cmd/migrate
 
-FROM scratch
+FROM alpine:3.22
+RUN apk add --no-cache qpdf
 WORKDIR /app
 COPY --from=build /out/ ./
 COPY migrations ./migrations

@@ -1,3 +1,4 @@
+import { DocumentLibrary } from "../documents/DocumentLibrary";
 import { Navigate } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { requestError } from "../../lib/http";
@@ -58,6 +59,7 @@ export function SenderAccount({
       >
         Log out
       </button>
+      <DocumentLibrary key={session.data.email} owner={session.data.email} />
     </>
   );
 }
