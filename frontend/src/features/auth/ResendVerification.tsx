@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { requestError } from "../../lib/http";
+import { requestError } from "../../shared/http";
 import { resendVerification } from "./api";
 
 export function ResendVerification({ email }: { email?: string }) {

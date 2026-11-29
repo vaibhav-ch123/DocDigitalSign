@@ -1,7 +1,8 @@
+import { StatusBadge } from "../../shared/ui/StatusBadge";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { http, requestError } from "../../lib/http";
+import { http, requestError } from "../../shared/http";
 import { completedURL } from "../documents/api";
 import { loadDraft, type Draft } from "../editor/api";
 
@@ -115,7 +116,7 @@ function ProgressView({ id }: { id: number }) {
         Back to documents
       </Link>
       <h1 className="account-title">{d.title}</h1>
-      <p className="capitalize">Status · {d.status}</p>
+      <StatusBadge status={d.status} />
       {d.status === "signed" && (
         <p role="status">{d.finalizationRetryAt
           ? "PDF preparation was delayed. The server will retry automatically."
@@ -147,7 +148,7 @@ function ProgressView({ id }: { id: number }) {
         ))}
       </ul>
       <h2 className="text-xl font-bold">History</h2>
-      <ol>
+      <ol className="activity-list">
         {d.events.map((e, i) => (
           <li key={i}>
             {new Date(e.at).toLocaleString()} · {e.type.replaceAll("_", " ")}{" "}

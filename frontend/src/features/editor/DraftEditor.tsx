@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import axios from "axios";
-import { requestError } from "../../lib/http";
+import { requestError } from "../../shared/http";
 import {
   fieldTypes,
   loadDraft,
@@ -12,7 +12,8 @@ import {
   type FieldType,
   type Recipient,
 } from "./api";
-import { PdfSheet, type Selection } from "./PdfSheet";
+import { originalURL } from "../documents/api";
+import { PdfSheet, type Selection } from "../../shared/pdf/PdfSheet";
 
 export default function DraftEditor() {
   const id = Number(useParams().id);
@@ -148,7 +149,7 @@ function Editor({ id, initial }: { id: number; initial: Draft }) {
         disabled={save.isPending}
         className="grid min-w-0 gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]"
       >
-        <aside className="space-y-4">
+        <aside className="tool-panel space-y-4">
           <label className="block">
             Expiration (local time)
             <input
@@ -337,7 +338,7 @@ function Editor({ id, initial }: { id: number; initial: Draft }) {
             </>
           )}
         </aside>
-        <div className="min-w-0">
+        <div className="pdf-workbench min-w-0">
           <nav
             className="mb-3 flex items-center justify-between"
             aria-label="PDF pages"
@@ -374,7 +375,7 @@ function Editor({ id, initial }: { id: number; initial: Draft }) {
                 : "Click the PDF to place a field. Select an existing field to edit it."}
           </p>
           <PdfSheet
-            id={id}
+            source={originalURL(id)} editable
             page={page}
             recipients={draft.recipients}
             selected={selected}

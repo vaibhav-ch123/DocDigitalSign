@@ -1,7 +1,7 @@
 import { ResendVerification } from "./ResendVerification";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
-import { requestError } from "../../lib/http";
+import { requestError } from "../../shared/http";
 import { verifyEmail } from "./api";
 
 export function VerifyEmail() {

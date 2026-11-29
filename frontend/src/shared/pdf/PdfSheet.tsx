@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import worker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
-import { originalURL } from "../documents/api";
-import type { Recipient } from "./api";
+import type { Recipient } from "./fields";
 
 pdfjs.GlobalWorkerOptions.workerSrc = worker;
 export type Selection = { recipient: number; field: number };
 
 type Props = {
-  id?: number;
-  source?: string;
+  source: string;
+  editable?: boolean;
   page: number;
   recipients: Recipient[];
   selected: Selection | null;
@@ -18,7 +17,7 @@ type Props = {
 };
 
 export function PdfSheet({
-  id,
+  editable = false,
   source,
   page,
   recipients,
@@ -39,7 +38,7 @@ export function PdfSheet({
   return (
     <div ref={container} className="min-w-0 border border-outline bg-white">
       <Document
-        file={source ?? originalURL(id!)}
+        file={source}
         error="Unable to load this PDF. Reload the editor to try again."
       >
         {width > 0 && (
@@ -54,7 +53,7 @@ export function PdfSheet({
             {rendered === page && (
               <div
                 className={
-                  source
+                  !editable
                     ? "absolute inset-0"
                     : "absolute inset-0 cursor-crosshair"
                 }

@@ -1,5 +1,5 @@
 import axios from "axios";
-import { http } from "../../lib/http";
+import { http } from "../../shared/http";
 
 export type Sender = { name: string; email: string };
 

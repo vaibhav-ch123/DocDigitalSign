@@ -1,7 +1,7 @@
 import { DocumentLibrary } from "../documents/DocumentLibrary";
 import { Navigate } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { requestError } from "../../lib/http";
+import { requestError } from "../../shared/http";
 import { currentSender, logout } from "./api";
 import { CredentialsForm } from "./CredentialsForm";
 
@@ -41,24 +41,27 @@ export function SenderAccount({
   if (!protectedRoute) return <Navigate to="/dashboard" replace />;
   return (
     <>
-      <h1 className="account-title">Sender dashboard</h1>
-      <p className="mb-4">
-        Signed in as <strong>{session.data.name}</strong>
-        <br />
-        {session.data.email}
-      </p>
-      {signOut.isError && (
-        <p className="text-red-800" role="alert">
-          {requestError(signOut.error)}
-        </p>
-      )}
-      <button
-        className="account-button"
-        disabled={signOut.isPending}
-        onClick={() => signOut.mutate()}
-      >
-        Log out
-      </button>
+      <div className="workspace-heading">
+        <div>
+          <h1 className="account-title">Document workspace</h1>
+          <p className="mb-4">
+            Signed in as <strong>{session.data.name}</strong>·
+            {session.data.email}
+          </p>
+        </div>
+        {signOut.isError && (
+          <p className="text-red-800" role="alert">
+            {requestError(signOut.error)}
+          </p>
+        )}
+        <button
+          className="secondary-button"
+          disabled={signOut.isPending}
+          onClick={() => signOut.mutate()}
+        >
+          Log out
+        </button>
+      </div>
       <DocumentLibrary key={session.data.email} owner={session.data.email} />
     </>
   );

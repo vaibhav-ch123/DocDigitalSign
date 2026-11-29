@@ -2,9 +2,9 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import axios from "axios";
-import { http, requestError } from "../../lib/http";
-import type { Field } from "../editor/api";
-import { PdfSheet } from "../editor/PdfSheet";
+import { http, requestError } from "../../shared/http";
+import type { Field } from "../../shared/pdf/fields";
+import { PdfSheet } from "../../shared/pdf/PdfSheet";
 import { SignatureInput, type Answer } from "./SignatureInput";
 
 type Review = {
@@ -115,7 +115,7 @@ function ReviewForm({ id, d }: { id: string; d: Review }) {
         Signing as {d.name} · {d.email}
       </p>
       <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <section className="min-w-0">
+        <section className="pdf-workbench min-w-0">
           <nav className="mb-2 flex justify-between">
             <button disabled={page <= 1} onClick={() => setPage(page - 1)}>
               Previous page
@@ -139,7 +139,7 @@ function ReviewForm({ id, d }: { id: string; d: Review }) {
             onSelect={(s) => select(s.field)}
           />
         </section>
-        <section className="space-y-4">
+        <section className="tool-panel space-y-4">
           <label>
             Your fields
             <select

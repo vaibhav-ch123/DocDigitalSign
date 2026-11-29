@@ -17,7 +17,7 @@ Open the [web app](http://localhost:3000) and use the [Mailpit inbox](http://loc
 | frontend/src/main.tsx | Mount React and configure TanStack Query |
 | frontend/src/app | Select the screen and render the shared layout |
 | frontend/src/features/auth | Account screens and typed account API calls |
-| frontend/src/lib/http.ts | Configure Axios and format request errors |
+| frontend/src/shared/http.ts | Configure Axios and format request errors |
 | backend/cmd/api | Connect PostgreSQL, register routes, and start HTTP |
 | backend/internal/auth | Handle registration, verification, sessions, tokens, and verification email delivery |
 | backend/cmd/renderpdf | Render completed PDFs in Go using Poppler, Cairo, and Pango through cgo |
@@ -46,3 +46,10 @@ Invitation links last up to seven days, signing sessions up to thirty minutes, a
 After the last recipient signs, the API worker paints the original pages and submitted answers into a separate PDF. On **Track signing**, **Download signed PDF** appears once the file is ready. The dashboard also offers the signed download and access to the original.
 
 The worker verifies the original SHA-256, checks the generated PDF with qpdf, and saves the file, its digest, the completion timestamp, and the history event in one transaction. Interrupted jobs resume after restart. Failed jobs retry after one minute, including for documents signed before the worker was installed. The owner’s preview and download endpoints verify the stored digest before serving the completed file.
+
+## Frontend layout
+
+- `frontend/src/app/` contains routing, the page layout, and application styles.
+- `frontend/src/features/` groups screens and API calls by workflow: authentication, document library, draft editing, and signing.
+- `frontend/src/shared/pdf/` contains the PDF preview and field types used by both the editor and recipient signing screen.
+- `frontend/src/shared/ui/` contains reusable interface components. `frontend/src/shared/http.ts` configures the API client.

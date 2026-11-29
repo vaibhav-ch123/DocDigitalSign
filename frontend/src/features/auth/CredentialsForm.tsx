@@ -1,7 +1,7 @@
 import { ResendVerification } from "./ResendVerification";
 import { Link } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { requestError } from "../../lib/http";
+import { requestError } from "../../shared/http";
 import { submitCredentials } from "./api";
 
 export function CredentialsForm({ mode }: { mode: "login" | "register" }) {
@@ -80,14 +80,14 @@ export function CredentialsForm({ mode }: { mode: "login" | "register" }) {
           Back to sign in
         </Link>
       ) : (
-        <>
+        <nav className="account-options" aria-label="Account options">
           <Link className="account-link" to="/verify">
             Resend verification email
           </Link>
           <Link className="account-link" to="/register">
             Create an account
           </Link>
-        </>
+        </nav>
       )}
     </>
   );

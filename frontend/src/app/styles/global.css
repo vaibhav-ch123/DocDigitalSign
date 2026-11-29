@@ -1,0 +1,391 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-ink: #20342e;
+  --color-canvas: #f5f6f0;
+  --color-brand-dark: #123d32;
+  --color-brand: #216248;
+  --color-outline: #879b8d;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+  }
+  label {
+    font-size: 0.9rem;
+    font-weight: 550;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    accent-color: var(--color-brand);
+  }
+  button:not(:disabled),
+  a {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid #44846a;
+    outline-offset: 3px;
+  }
+  [role="alert"] {
+    color: #932b26;
+    overflow-wrap: anywhere;
+  }
+}
+
+@layer components {
+  .masthead {
+    border-bottom: 1px solid #d7dfd5;
+    background: #fff;
+  }
+  .masthead-inner {
+    max-width: 84rem;
+    padding: 0.95rem clamp(1rem, 4vw, 3rem);
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 1.12rem;
+    font-weight: 720;
+    letter-spacing: -0.045em;
+  }
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 0.6rem 0.6rem 0.6rem 0.15rem;
+    background: #174a38;
+    color: #e8f3c8;
+    font:
+      italic bold 1.55rem Georgia,
+      serif;
+  }
+  .workspace-link,
+  .account-link,
+  .row-actions a {
+    color: var(--color-brand);
+    font-size: 0.88rem;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+  .workspace-link {
+    text-decoration: none;
+  }
+  .workspace-link:hover,
+  .row-actions a:hover,
+  .account-link:hover {
+    text-decoration: underline;
+    color: var(--color-brand-dark);
+  }
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -6rem;
+    z-index: 10;
+    padding: 0.6rem;
+    background: white;
+  }
+  .skip-link:focus {
+    top: 0.4rem;
+  }
+  .workspace-layout {
+    max-width: 84rem;
+    margin: auto;
+    padding: clamp(1rem, 4vw, 3rem);
+  }
+  .workspace-panel,
+  .account-layout {
+    background: white;
+    border: 1px solid #d6dfd4;
+    border-radius: 1.25rem;
+    box-shadow: 0 8px 28px #1b392b09;
+  }
+  .workspace-panel {
+    padding: clamp(1rem, 3vw, 2.5rem);
+  }
+  .account-layout {
+    max-width: 58rem;
+    display: grid;
+    grid-template-columns: 0.85fr 1fr;
+    overflow: hidden;
+    margin: clamp(2rem, 8vh, 6rem) auto;
+    width: calc(100% - 2rem);
+  }
+  .account-panel {
+    min-width: 0;
+    padding: clamp(1.4rem, 4vw, 3.3rem);
+    align-self: center;
+    overflow-wrap: anywhere;
+  }
+  .account-title,
+  .workspace-panel h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    margin-bottom: 1.25rem;
+  }
+  .account-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0.3rem;
+    padding: 0.68rem 0.85rem;
+    min-height: 2.75rem;
+    border: 1px solid #98ab9e;
+    border-radius: 0.55rem;
+    background: #fff;
+    color: var(--color-ink);
+    font: inherit;
+    font-weight: 400;
+  }
+  .account-input::file-selector-button {
+    margin-right: 0.65rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.3rem;
+    background: #e6eee5;
+    color: var(--color-brand-dark);
+    cursor: pointer;
+  }
+  .account-button,
+  .secondary-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 0.55rem;
+    font-size: 0.94rem;
+    font-weight: 650;
+  }
+  .account-button {
+    background: var(--color-brand);
+    color: white;
+  }
+  .account-button:hover {
+    background: var(--color-brand-dark);
+  }
+  .secondary-button {
+    border: 1px solid #b2c1b4;
+    background: white;
+  }
+  .secondary-button:hover {
+    background: #eff4ef;
+  }
+  button:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  .account-link {
+    display: inline-block;
+  }
+  .account-panel > .account-link,
+  .account-options {
+    margin-top: 1.25rem;
+  }
+  .account-options {
+    border-top: 1px solid #dde4dc;
+    padding-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .paper-art {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 24rem;
+    background-color: #1f4939;
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0 31px, #ffffff0c 31px 32px),
+      repeating-linear-gradient(90deg, transparent 0 31px, #ffffff0c 31px 32px);
+  }
+  .art-sheet {
+    position: absolute;
+    inset: 22% 20%;
+    background: #fffdf2;
+    transform: rotate(-8deg);
+    box-shadow:
+      11px 10px #b5c9a9,
+      22px 20px #83a48f,
+      25px 30px 40px #0c241c5c;
+    border-radius: 0.2rem;
+    padding: 15% 9% 0;
+  }
+  .art-sheet i {
+    display: block;
+    height: 2px;
+    margin-bottom: 8%;
+    background: #b8c6b3;
+  }
+  .art-sheet i:first-child {
+    width: 55%;
+    height: 5px;
+    background: #395d49;
+  }
+  .art-sheet i:nth-child(4) {
+    width: 72%;
+  }
+  .art-sheet b {
+    display: block;
+    width: 52%;
+    height: 21%;
+    border: 3px solid #42735a;
+    border-top: 0;
+    border-right: 0;
+    border-radius: 70% 10% 55% 20%;
+    transform: skew(-32deg) rotate(-14deg);
+  }
+  .workspace-heading {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .workspace-heading h1 {
+    margin-bottom: 0.5rem;
+  }
+  .workspace-heading p {
+    margin: 0;
+    color: #4e6258;
+    overflow-wrap: anywhere;
+  }
+  .library-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
+    gap: clamp(1rem, 3vw, 2.5rem);
+    align-items: start;
+  }
+  .library-panel h2,
+  .upload-panel h2 {
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.9rem;
+  }
+  .search-label {
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .upload-panel,
+  .tool-panel {
+    border: 1px solid #d3dfd2;
+    border-radius: 0.85rem;
+    padding: 1.1rem;
+    background: #f2f6ef;
+    min-width: 0;
+  }
+  .upload-form {
+    display: grid;
+    gap: 1rem;
+  }
+  .hint {
+    color: #516457;
+    font-size: 0.75rem;
+    font-weight: 450;
+    margin-left: 0.3rem;
+  }
+  .document-row {
+    padding: 1rem 0;
+    border-top: 1px solid #dde5dc;
+  }
+  .document-row h3 {
+    margin-bottom: 0.35rem;
+  }
+  .row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.2rem;
+    margin-top: 0.7rem;
+  }
+  .status-badge {
+    display: inline-block;
+    padding: 0.19rem 0.55rem;
+    border-radius: 0.35rem;
+    background: #eaece7;
+    color: #48554a;
+    font-size: 0.78rem;
+    font-weight: 650;
+    text-transform: capitalize;
+  }
+  .status-badge:is([data-status="sent"], [data-status="viewed"]) {
+    background: #e6edf9;
+    color: #324c7c;
+  }
+  .status-badge:is([data-status="signed"], [data-status="completed"]) {
+    background: #dfefdf;
+    color: #235833;
+  }
+  .status-badge:is(
+    [data-status="expired"],
+    [data-status="declined"],
+    [data-status="voided"]
+  ) {
+    background: #f7e9e4;
+    color: #813e30;
+  }
+  .empty-library {
+    padding: 2.5rem 1rem;
+    border: 1px dashed #b7c7b7;
+    border-radius: 0.7rem;
+    text-align: center;
+    color: #4d6155;
+  }
+  .empty-library h3 {
+    color: var(--color-ink);
+    font-weight: 650;
+  }
+  .pdf-workbench {
+    align-self: start;
+    padding: clamp(0.5rem, 1.5vw, 1.25rem);
+    border-radius: 0.85rem;
+    background: #eaf0e8;
+  }
+  .activity-list {
+    border-left: 2px solid #c3d5c5;
+    padding-left: 1rem;
+  }
+  .activity-list li {
+    padding: 0.4rem 0;
+  }
+  @media (max-width: 48rem) {
+    .account-layout,
+    .library-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .paper-art {
+      display: none;
+    }
+    .account-layout {
+      max-width: 32rem;
+    }
+    .library-layout {
+      gap: 1.5rem;
+    }
+  }
+}
